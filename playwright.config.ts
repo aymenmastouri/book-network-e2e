@@ -10,6 +10,8 @@ export default defineConfig({
   timeout: 60_000,
   retries: 0,
   workers: 1,
+  // The JUnit report is what a run's verification reads (runbook step E2E, `result`).
+  reporter: [['list'], ['junit', { outputFile: 'reports/junit.xml' }]],
   use: {
     baseURL: 'http://localhost:4201',
     screenshot: 'only-on-failure',
